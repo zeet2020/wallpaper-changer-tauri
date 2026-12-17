@@ -1,42 +1,66 @@
-import React from "react";
-import { Row, Col, Form } from "react-bootstrap";
+import React, { useEffect, useRef, useState } from "react";
+import { DEFAULT_TERM } from "./useImages";
 
-export class SearchComponent extends React.Component {
-  constructor(props) {
-    super(props);
+const CHIPS = ["Wild animals", "Mountains", "Ocean", "Space", "Forest", "City lights", "Minimal", "Abstract"];
 
-    this.state = {
-      text: "",
-    };
+export function SearchComponent({ term, onSearch }) {
+  const [text, setText] = useState("");
+  const sent = useRef("");
 
-    this.Change = (event) => {
-      this.setState({ text: event.target.value });
-      this.props.search(event.target.value);
-    };
-  }
+  const submit = (value) => {
+    const t = value.trim();
+    if (t === sent.current) return;
+    sent.current = t;
+    onSearch(t);
+  };
 
-  render() {
-    
+  // debounce typing; Enter and chips submit immediately
+  useEffect(() => {
+    const id = setTimeout(() => submit(text), 500);
+    return () => clearTimeout(id);
+  }, [text]);
 
-    return (
-      <Row className="searchBar">
-        <Col xs={4} md={4} />
-        <Col xs={4} md={4} />
-        <Col xs={4} md={4}>
-          <Form>
-            <Form.Group as={Row} controlId="formPlaintext">
-              <Col sm="12">
-                <Form.Control
-                  onChange={this.Change}
-                  value={this.state.text}
-                  type="text"
-                  placeholder="Search"
-                />
-              </Col>
-            </Form.Group>
-          </Form>
-        </Col>
-      </Row>
-    );
-  }
+  const active = (term || DEFAULT_TERM).toLowerCase();
+
+  return (
+    <>
+      <form
+        className="search"
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit(text);
+        }}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Search photos…"
+          aria-label="Search photos"
+          spellCheck={false}
+        />
+      </form>
+      <nav className="chips" aria-label="Suggested searches">
+        {CHIPS.map((chip) => (
+          <button
+            key={chip}
+            type="button"
+            className="chip"
+            aria-pressed={chip.toLowerCase() === active}
+            onClick={() => {
+              setText(chip);
+              submit(chip);
+            }}
+          >
+            {chip}
+          </button>
+        ))}
+      </nav>
+    </>
+  );
 }

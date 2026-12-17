@@ -1,70 +1,41 @@
 {
-  "$schema": "../node_modules/@tauri-apps/cli/schema.json",
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "wallpaper-changer",
+  "mainBinaryName": "wallpaper-changer",
+  "version": "0.1.0",
+  "identifier": "com.wallpaper-changer.dev",
   "build": {
     "beforeBuildCommand": "yarn build",
     "beforeDevCommand": "yarn dev",
-    "devPath": "http://localhost:1234",
-    "distDir": "../ui-dist",
-    "withGlobalTauri": true
+    "devUrl": "http://localhost:1234",
+    "frontendDist": "../ui-dist"
   },
-  "package": {
-    "productName": "wallpaper-changer",
-    "version": "0.1.0"
-  },
-  "tauri": {
-    "allowlist": {
-      "all": false,
-      "path":{
-       "all":true
-      }
-    },
-    "bundle": {
-      "active": true,
-      "category": "DeveloperTool",
-      "copyright": "",
-      "deb": {
-        "depends": []
-      },
-      "externalBin": [],
-      "icon": [
-        "icons/32x32.png",
-        "icons/128x128.png",
-        "icons/128x128@2x.png",
-        "icons/icon.icns",
-        "icons/icon.ico"
-      ],
-      "identifier": "com.wallpaper-changer.dev",
-      "longDescription": "",
-      "macOS": {
-        "entitlements": null,
-        "exceptionDomain": "",
-        "frameworks": [],
-        "providerShortName": null,
-        "signingIdentity": null
-      },
-      "resources": [],
-      "shortDescription": "",
-      "targets": "all",
-      "windows": {
-        "certificateThumbprint": null,
-        "digestAlgorithm": "sha256",
-        "timestampUrl": ""
-      }
-    },
+  "app": {
     "security": {
       "csp": null
-    },
-    "updater": {
-      "active": false
     },
     "windows": [
       {
         "fullscreen": false,
-        "height": 600,
-        "resizable": false,
-        "title": "wallpaper changer",
-        "width": 1200
+        "height": 760,
+        "resizable": true,
+        "title": "Wallpaper Changer",
+        "width": 1200,
+        "minWidth": 720,
+        "minHeight": 520
       }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "category": "DeveloperTool",
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
     ]
   }
 }
